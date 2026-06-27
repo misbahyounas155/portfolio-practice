@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<title>Misbah Younas — Web Developer & Philosophical Writer | Islamabad</title>
+<meta name="description" content="Misbah Younas is a web developer and philosophical writer based in Islamabad, Pakistan. BSCS student at AIOU building intelligent systems and writing deeply about human existence.">
+<meta name="keywords" content="Misbah Younas, web developer, Pakistan, Islamabad, AIOU, freelancer, philosophical writer, anomaly detection">
+<meta name="author" content="Misbah Younas">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (WhatsApp / LinkedIn preview) -->
+<meta property="og:title" content="Misbah Younas — Developer & Philosopher">
+<meta property="og:description" content="Code that solves. Words that resonate. Web developer and philosophical writer based in Islamabad, Pakistan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misbahyounas.dev">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/0a0a0a/c9a84c?text=Misbah+Younas">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Misbah Younas — Developer & Philosopher">
+<meta name="twitter:description" content="Code that solves. Words that resonate.">
+
+<!-- Favicon (inline SVG as data URI) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text y='72' x='8' font-size='62' font-family='Georgia,serif' fill='%23c9a84c'>M</text></svg>">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#c9a84c;
+  --gold-light:#e8d5a3;
+  --gold-dim:#7a6230;
+  --gold-faint:rgba(201,168,76,0.08);
+  --bg:#080808;
+  --bg2:#101010;
+  --bg3:#181818;
+  --bg4:#222222;
+  --bg5:#2a2a2a;
+  --text:#f2ede4;
+  --text-muted:#888880;
+  --text-dim:#444440;
+  --border:rgba(201,168,76,0.18);
+  --border-soft:rgba(255,255,255,0.06);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+  --radius:4px;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{
+  position:fixed;
+  width:10px;height:10px;
+  background:var(--gold);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s,height 0.2s,background 0.2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;
+  width:36px;height:36px;
+  border:1px solid rgba(201,168,76,0.5);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all 0.12s ease;
+}
+body:hover #cursor{opacity:1}
+
+/* ── PAGE LOADER ── */
+#loader{
+  position:fixed;inset:0;
+  background:var(--bg);
+  z-index:10000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2rem;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-name{
+  font-family:var(--serif);
+  font-size:2rem;
+  color:var(--gold);
+  letter-spacing:0.2em;
+}
+.loader-bar-wrap{
+  width:200px;height:1px;
+  background:var(--bg4);
+  position:relative;overflow:hidden;
+}
+.loader-bar{
+  position:absolute;left:0;top:0;bottom:0;
+  background:var(--gold);
+  width:0;
+  animation:loadBar 1.6s ease forwards;
+}
+@keyframes loadBar{to{width:100%}}
+
+/* ── SCROLL PROGRESS ── */
+#scroll-progress{
+  position:fixed;top:0;left:0;right:0;
+  height:2px;
+  background:var(--gold);
+  z-index:200;
+  transform-origin:left;
+  transform:scaleX(0);
+  transition:transform 0.1s linear;
+}
+
+/* ── NOISE ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size:256px 256px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 4rem;
+  background:rgba(8,8,8,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-soft);
+  transition:padding 0.3s;
+}
+nav.scrolled{padding:1rem 4rem}
+.nav-logo{
+  font-family:var(--serif);font-size:1.3rem;
+  color:var(--gold);letter-spacing:0.06em;
+  text-decoration:none;font-weight:600;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--text-muted);text-decoration:none;
+  font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform 0.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-links a.active{color:var(--gold)}
+.nav-hire{
+  padding:0.5rem 1.25rem;
+  border:1px solid var(--gold-dim);
+  color:var(--gold);
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all 0.3s;
+}
+.nav-hire:hover{background:var(--gold);color:#080808}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  padding:0 4rem;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.035) 1px,transparent 1px);
+  background-size:70px 70px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 20%,transparent 100%);
+}
+.hero-orb{
+  position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 65%);
+  top:50%;left:40%;transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:orbPulse 6s ease-in-out infinite;
+}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+
+/* Particles canvas */
+#particles{position:absolute;inset:0;opacity:0.4;pointer-events:none}
+
+.hero-content{position:relative;z-index:1;max-width:820px}
+
+.eyebrow{
+  font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.75rem;
+  display:flex;align-items:center;gap:0.75rem;
+  opacity:0;animation:fadeUp 0.8s 1.8s ease forwards;
+}
+.eyebrow::before{content:'';display:inline-block;width:36px;height:1px;background:var(--gold)}
+
+.hero-name{
+  font-family:var(--serif);
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:700;line-height:1.0;
+  letter-spacing:-0.02em;margin-bottom:0.25rem;
+  opacity:0;animation:fadeUp 0.9s 1.9s ease forwards;
+}
+.hero-name em{font-style:italic;color:var(--gold)}
+
+.hero-tagline{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,1.6rem);
+  color:var(--text-muted);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 0.9s 2s ease forwards;
+}
+
+/* Typing text */
+.typing-wrap{
+  font-size:1rem;color:var(--text-muted);
+  margin-bottom:2.5rem;height:1.5rem;
+  opacity:0;animation:fadeUp 0.9s 2.1s ease forwards;
+}
+.typing-prefix{color:var(--gold-dim)}
+#typing-text{color:var(--text);border-right:2px solid var(--gold);padding-right:2px;animation:blink 0.8s step-end infinite}
+@keyframes blink{0%,100%{border-color:var(--gold)}50%{border-color:transparent}}
+
+.hero-bio{
+  font-size:1rem;color:var(--text-muted);
+  max-width:520px;line-height:1.85;margin-bottom:3rem;
+  opacity:0;animation:fadeUp 0.9s 2.2s ease forwards;
+}
+.hero-bio strong{color:var(--text);font-weight:400}
+
+.hero-cta{
+  display:flex;gap:1.25rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.9s 2.3s ease forwards;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.btn-gold{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.9rem 2.2rem;background:var(--gold);
+  color:#080808;font-family:var(--sans);font-size:0.8rem;
+  font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:none;
+  transition:all 0.3s;
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.9rem 2.2rem;background:transparent;
+  color:var(--text);font-family:var(--sans);font-size:0.8rem;
+  font-weight:300;letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;border:1px solid var(--border);cursor:none;
+  transition:all 0.3s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-scroll-ind{
+  position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;
+  color:var(--text-dim);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  animation:scrollFloat 2.5s ease-in-out infinite;
+}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent)}
+@keyframes scrollFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1}
+.section-inner{max-width:1120px;margin:0 auto;padding:8rem 4rem}
+.section-label{
+  font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.85rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.section-label::after{content:'';flex:1;max-width:48px;height:1px;background:var(--gold-dim)}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;line-height:1.1;margin-bottom:1rem;
+}
+.section-sub{
+  color:var(--text-muted);font-size:0.95rem;
+  max-width:500px;margin-bottom:4rem;line-height:1.8;
+}
+.gold-bar{display:block;width:48px;height:1px;background:var(--gold-dim);margin:2rem 0}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2);border-top:1px solid var(--border-soft)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:6rem;align-items:start}
+.about-text p{color:var(--text-muted);margin-bottom:1.3rem;line-height:1.9}
+.about-text p strong{color:var(--text);font-weight:400}
+.about-quote{
+  font-family:var(--serif);font-size:1.45rem;font-style:italic;
+  color:var(--gold);line-height:1.5;
+  border-left:2px solid var(--gold-dim);padding-left:1.5rem;
+  margin:2.25rem 0;
+}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border-soft);border:1px solid var(--border-soft)}
+.stat-box{background:var(--bg3);padding:2rem}
+.stat-num{font-family:var(--serif);font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:0.4rem}
+.stat-lbl{font-size:0.72rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase}
+.skill-row{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border-soft)}
+.skill-name{font-size:0.875rem;color:var(--text)}
+.skill-bar{width:110px;height:1px;background:var(--bg5);position:relative;overflow:hidden}
+.skill-fill{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:0;transition:width 1.6s cubic-bezier(0.16,1,0.3,1)}
+.skill-fill.animated{width:var(--w)}
+
+/* ── TIMELINE ── */
+#timeline{border-top:1px solid var(--border-soft)}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border-soft)}
+.tl-item{position:relative;padding:0 0 3rem 3rem}
+.tl-item::before{
+  content:'';position:absolute;left:-5px;top:6px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--gold-dim);
+}
+.tl-item:hover::before{background:var(--gold)}
+.tl-year{font-size:0.7rem;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:0.4rem}
+.tl-title{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin-bottom:0.4rem}
+.tl-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.75;max-width:480px}
+
+/* ── PORTFOLIO ── */
+#portfolio{background:var(--bg2);border-top:1px solid var(--border-soft)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5px;background:var(--border-soft)}
+.proj-card{
+  background:var(--bg2);padding:2.75rem;
+  position:relative;overflow:hidden;
+  transition:background 0.4s;cursor:none;
+}
+.proj-card:hover{background:var(--bg3)}
+.proj-card::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold);transition:height 0.5s cubic-bezier(0.16,1,0.3,1)}
+.proj-card:hover::before{height:100%}
+.proj-num{font-family:var(--serif);font-size:4rem;font-weight:700;color:var(--bg5);line-height:1;margin-bottom:1.5rem;user-select:none;transition:color 0.3s}
+.proj-card:hover .proj-num{color:var(--bg4)}
+.proj-tag{display:inline-block;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:0.2rem 0.65rem;margin-bottom:1rem}
+.proj-title{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;line-height:1.2}
+.proj-desc{color:var(--text-muted);font-size:0.875rem;line-height:1.8;margin-bottom:1.5rem}
+.tech-row{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tech-pill{font-size:0.65rem;padding:0.2rem 0.7rem;background:var(--bg4);color:var(--text-muted);letter-spacing:0.08em}
+.proj-status{margin-top:1.25rem;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase}
+.wip{color:var(--gold-dim)}.live{color:#5a8f5a}
+
+/* ── SERVICES ── */
+#services{border-top:1px solid var(--border-soft)}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.srv-card{
+  border:1px solid var(--border-soft);padding:2.5rem;
+  position:relative;transition:border-color 0.3s;cursor:none;
+}
+.srv-card:hover{border-color:var(--border)}
+.srv-icon{font-size:1.6rem;color:var(--gold-dim);margin-bottom:1.5rem;font-family:var(--serif);font-style:italic}
+.srv-title{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin-bottom:0.5rem}
+.srv-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem}
+.srv-price{font-family:var(--serif);font-size:1.6rem;color:var(--gold);font-weight:600}
+.srv-price span{font-size:0.75rem;color:var(--text-dim);font-family:var(--sans);font-weight:300;margin-left:0.3rem}
+
+/* ── WRITING ── */
+#writing{background:var(--bg2);border-top:1px solid var(--border-soft)}
+.writing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2rem}
+.writing-card{border:1px solid var(--border-soft);padding:2.25rem;transition:border-color 0.3s;cursor:none}
+.writing-card:hover{border-color:var(--border)}
+.writing-q{font-family:var(--serif);font-size:2.5rem;font-style:italic;color:var(--bg5);line-height:1;margin-bottom:1.25rem;transition:color 0.3s}
+.writing-card:hover .writing-q{color:var(--gold-dim)}
+.writing-title{font-family:var(--serif);font-size:1.15rem;font-weight:600;margin-bottom:0.75rem;line-height:1.3}
+.writing-excerpt{font-size:0.85rem;color:var(--text-muted);line-height:1.85;font-style:italic}
+.writing-more{display:inline-block;margin-top:1.25rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dim);transition:color 0.3s}
+.writing-card:hover .writing-more{color:var(--gold)}
+
+/* ── TESTIMONIALS ── */
+#testimonials{border-top:1px solid var(--border-soft)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.testi-card{background:var(--bg2);border:1px solid var(--border-soft);padding:2.75rem;position:relative}
+.testi-card::before{content:'\201C';font-family:var(--serif);font-size:6rem;color:var(--bg5);position:absolute;top:0.75rem;left:1.5rem;line-height:1;transition:color 0.3s}
+.testi-card:hover::before{color:var(--gold-dim)}
+.testi-text{font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.85;color:var(--text-muted);margin-bottom:2rem;padding-top:2rem}
+.testi-author{display:flex;align-items:center;gap:1rem}
+.testi-av{width:44px;height:44px;border-radius:50%;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:0.9rem;color:var(--gold);flex-shrink:0}
+.testi-name{font-weight:500;font-size:0.875rem;margin-bottom:0.15rem}
+.testi-role{font-size:0.72rem;color:var(--text-dim);letter-spacing:0.06em}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg2);border-top:1px solid var(--border-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start}
+.contact-heading{font-family:var(--serif);font-size:1.7rem;font-weight:700;margin-bottom:1rem;line-height:1.2}
+.contact-text{color:var(--text-muted);font-size:0.9rem;line-height:1.85;margin-bottom:2.5rem}
+.c-detail{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border-soft)}
+.c-icon{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:var(--gold);flex-shrink:0}
+.c-lbl{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:0.15rem}
+.c-val{font-size:0.875rem;color:var(--text)}
+.c-val a{color:var(--text);text-decoration:none;transition:color 0.3s}
+.c-val a:hover{color:var(--gold)}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  margin-left:0.5rem;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold-dim);cursor:none;border:none;background:none;
+  transition:color 0.3s;vertical-align:middle;padding:0;
+}
+.copy-btn:hover{color:var(--gold)}
+
+.contact-form{display:flex;flex-direction:column;gap:1.25rem}
+.form-group{display:flex;flex-direction:column;gap:0.45rem}
+.form-lbl{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted)}
+.form-input,.form-textarea{
+  background:var(--bg3);border:1px solid var(--border-soft);
+  color:var(--text);font-family:var(--sans);font-size:0.9rem;
+  padding:0.9rem 1rem;outline:none;resize:none;
+  transition:border-color 0.3s;
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold-dim)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-dim)}
+.form-textarea{min-height:150px}
+#form-msg{font-size:0.8rem;margin-top:0.25rem;display:none}
+.msg-success{color:#6a9f6a}
+.msg-error{color:#c96a6a}
+
+/* ── BACK TO TOP ── */
+#back-top{
+  position:fixed;bottom:5.5rem;right:2rem;
+  width:44px;height:44px;
+  background:var(--bg3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--gold);
+  cursor:none;z-index:90;
+  opacity:0;pointer-events:none;
+  transition:all 0.3s;
+}
+#back-top.visible{opacity:1;pointer-events:all}
+#back-top:hover{background:var(--gold);color:#080808}
+
+/* ── WHATSAPP FLOAT ── */
+#wa-btn{
+  position:fixed;bottom:2rem;right:2rem;
+  width:50px;height:50px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;z-index:90;
+  box-shadow:0 4px 20px rgba(37,211,102,0.3);
+  transition:transform 0.3s;
+  text-decoration:none;
+}
+#wa-btn:hover{transform:scale(1.1)}
+#wa-btn svg{width:24px;height:24px;fill:white}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg);
+  border-top:1px solid var(--border-soft);
+  padding:2.5rem 4rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;color:var(--gold);font-weight:600}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:0.72rem;color:var(--text-dim)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem}
+  .nav-links{gap:1.25rem}
+  .nav-hire{display:none}
+  .section-inner{padding:5rem 1.5rem}
+  #hero{padding:0 1.5rem}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  footer{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+
+/* ── SELECTION ── */
+::selection{background:var(--gold);color:#080808}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">M · Y</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- BACK TO TOP -->
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- WHATSAPP -->
+<a id="wa-btn" href="https://wa.me/923000000000" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">MY.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Developer &amp; Philosopher · Islamabad, Pakistan</p>
+    <h1 class="hero-name">Misbah<br><em>Younas</em></h1>
+    <p class="hero-tagline">Code that solves. Words that resonate.</p>
+    <p class="typing-wrap">
+      <span class="typing-prefix">I am a </span><span id="typing-text"></span>
+    </p>
+    <p class="hero-bio">
+      A <strong>BSCS student</strong> at Allama Iqbal Open University — building intelligent systems by day, exploring the architecture of thought by night. I find patterns in data and meaning in existence.
+    </p>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn-gold">View My Work ↓</a>
+      <a href="mailto:misbahyounas155@gmail.com" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll-ind">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">A curious mind<br>building &amp; thinking</h2>
+        <span class="gold-bar"></span>
+        <blockquote class="about-quote">"I don't just write code — I ask why the code exists."</blockquote>
+        <p>I'm <strong>Misbah Younas</strong>, a 4th semester Computer Science student with a <strong>3.3 CGPA</strong>, balancing the precision of software development with the depth of philosophical inquiry — two disciplines that, surprisingly, have everything in common.</p>
+        <p>Whether I'm building an <strong>anomaly detection system</strong>, designing web interfaces, or writing on consciousness and human nature, I bring the same discipline: understand the problem deeply before touching a solution.</p>
+        <p>I'm early in my journey — and I find that freeing. Every project is an experiment. Every line of writing is a question worth asking. I am still <strong>growing</strong>, and I am proud of it.</p>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num">3.3</div><div class="stat-lbl">CGPA at AIOU</div></div>
+          <div class="stat-box"><div class="stat-num">4th</div><div class="stat-lbl">Semester BSCS</div></div>
+          <div class="stat-box"><div class="stat-num">∞</div><div class="stat-lbl">Questions Asked</div></div>
+          <div class="stat-box"><div class="stat-num">2</div><div class="stat-lbl">Disciplines Merged</div></div>
+        </div>
+        <div style="margin-top:2.5rem">
+          <div class="skill-row"><span class="skill-name">Web Development</span><div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Python & Data Analysis</span><div class="skill-bar"><div class="skill-fill" style="--w:60%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Philosophical Writing</span><div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Problem Solving</span><div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div></div>
+          <div class="skill-row"><span class="skill-name">Machine Learning</span><div class="skill-bar"><div class="skill-fill" style="--w:45%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-inner">
+    <p class="section-label">Journey</p>
+    <h2 class="section-title">My Story So Far</h2>
+    <p class="section-sub">Every great developer started somewhere. Here's where I've been — and where I'm going.</p>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <p class="tl-year">2022 — Present</p>
+        <h3 class="tl-title">BSCS — Allama Iqbal Open University</h3>
+        <p class="tl-desc">Enrolled in the Bachelor of Computer Science program. Currently in 4th semester with a 3.3 CGPA, studying data structures, algorithms, web development, and machine learning fundamentals.</p>
+      </div>
+      <div class="tl-item reveal" style="transition-delay:0.1s">
+        <p class="tl-year">2023</p>
+        <h3 class="tl-title">Discovered Philosophical Writing</h3>
+        <p class="tl-desc">Began writing essays on consciousness, existence, and meaning — realizing that the deepest questions in philosophy and computer science are often the same questions wearing different clothes.</p>
+      </div>
+      <div class="tl-item reveal" style="transition-delay:0.2s">
+        <p class="tl-year">2024</p>
+        <h3 class="tl-title">First Web Development Projects</h3>
+        <p class="tl-desc">Built first full web interfaces from scratch. Learned HTML, CSS, JavaScript and began deploying live projects. Realized design and code are both forms of communication.</p>
+      </div>
+      <div class="tl-item reveal" style="transition-delay:0.3s">
+        <p class="tl-year">2025 — Now</p>
+        <h3 class="tl-title">Anomaly Detection & Machine Learning</h3>
+        <p class="tl-desc">Started building a machine learning project focused on anomaly detection — applying Python, data analysis, and statistical modeling to identify patterns that don't belong. Currently in active development.</p>
+      </div>
+      <div class="tl-item reveal" style="transition-delay:0.4s">
+        <p class="tl-year">Future</p>
+        <h3 class="tl-title">What Comes Next</h3>
+        <p class="tl-desc">Graduation, freelance clients, deeper ML systems, and a body of philosophical writing that outlasts code. The journey is just beginning — and that's the most exciting part.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Projects &amp; Work</h2>
+    <p class="section-sub">A selection of what I've built — each one a step forward.</p>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <span class="proj-tag">Machine Learning</span>
+        <h3 class="proj-title">Anomaly Detection System</h3>
+        <p class="proj-desc">A machine learning project focused on identifying irregular patterns in datasets — built to distinguish signal from noise. Explores statistical deviation, clustering, and model tuning to flag what doesn't belong.</p>
+        <div class="tech-row">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Scikit-learn</span>
+          <span class="tech-pill">NumPy</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">Matplotlib</span>
+        </div>
+        <p class="proj-status wip">⬡ In Progress</p>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:0.1s">
+        <div class="proj-num">02</div>
+        <span class="proj-tag">Web Development</span>
+        <h3 class="proj-title">Personal Portfolio v1</h3>
+        <p class="proj-desc">Designed and built a personal portfolio website from scratch — my first full deployment. Focused on clean structure, responsive layout, and communicating identity through deliberate design choices.</p>
+        <div class="tech-row">
+          <span class="tech-pill">HTML</span>
+          <span class="tech-pill">CSS</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">Responsive</span>
+        </div>
+        <p class="proj-status live">✦ Live</p>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:0.2s">
+        <div class="proj-num">03</div>
+        <span class="proj-tag">Next Up</span>
+        <h3 class="proj-title">Coming Soon</h3>
+        <p class="proj-desc">Every project teaches something new. The next one is still forming — somewhere between an idea and a first commit. Stay tuned for what comes out of a curious mind with a keyboard and time to think.</p>
+        <div class="tech-row"><span class="tech-pill">TBD</span></div>
+        <p class="proj-status wip">⬡ Ideation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">Services</p>
+    <h2 class="section-title">What I Offer</h2>
+    <p class="section-sub">Available for freelance work, collaborations, and interesting conversations.</p>
+    <div class="srv-grid">
+      <div class="srv-card reveal">
+        <div class="srv-icon">{ }</div>
+        <h3 class="srv-title">Web Development</h3>
+        <p class="srv-desc">Clean, fast, responsive websites built from scratch. From personal portfolios to small business landing pages — I focus on structure, performance, and real purpose.</p>
+        <div class="srv-price">Contact<span>for pricing</span></div>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:0.1s">
+        <div class="srv-icon">✦</div>
+        <h3 class="srv-title">Philosophical Writing</h3>
+        <p class="srv-desc">Essays, reflections, and long-form writing on consciousness, existence, purpose, and human nature. Thoughtful, original, and written with care for language and depth.</p>
+        <div class="srv-price">Contact<span>for pricing</span></div>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:0.2s">
+        <div class="srv-icon">∿</div>
+        <h3 class="srv-title">Data & Python Scripts</h3>
+        <p class="srv-desc">Python scripting for data processing, analysis, and automation. Basic ML tasks, data visualizations, and pattern recognition — practical tools that solve real problems.</p>
+        <div class="srv-price">Contact<span>for pricing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing">
+  <div class="section-inner">
+    <p class="section-label">Philosophical Writing</p>
+    <h2 class="section-title">Thoughts Worth<br>Sitting With</h2>
+    <p class="section-sub">Between lectures and code, I write. On consciousness, existence, purpose, and the quiet questions no one seems to ask out loud.</p>
+    <div class="writing-grid">
+      <div class="writing-card reveal">
+        <div class="writing-q">&ldquo;</div>
+        <h3 class="writing-title">The Silence Between Thoughts</h3>
+        <p class="writing-excerpt">What happens in the pause between one idea and the next? Is silence the absence of thought — or its truest form? I've spent more time in that silence than most people admit they ever do...</p>
+        <span class="writing-more">Read more →</span>
+      </div>
+      <div class="writing-card reveal" style="transition-delay:0.1s">
+        <div class="writing-q">&ldquo;</div>
+        <h3 class="writing-title">On Being Unfinished</h3>
+        <p class="writing-excerpt">We praise completion. We frame incompleteness as failure. But what if being unfinished — in skill, in thought, in self — is the only honest way to exist? Growth requires the wound of not-yet...</p>
+        <span class="writing-more">Read more →</span>
+      </div>
+      <div class="writing-card reveal" style="transition-delay:0.2s">
+        <div class="writing-q">&ldquo;</div>
+        <h3 class="writing-title">Code as Language, Logic as Art</h3>
+        <p class="writing-excerpt">I write code and I write prose. Both are acts of translation — from the abstract to the concrete. The difference is only in the audience: one speaks to machines, the other to the parts of us still trying to understand ourselves...</p>
+        <span class="writing-more">Read more →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-label">Testimonials</p>
+    <h2 class="section-title">What Others Say</h2>
+    <p class="section-sub">Feedback from peers and mentors who've seen my work and thinking up close.</p>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="testi-text">Misbah has a rare quality — he asks the right questions before writing a single line of code. His anomaly detection work showed genuine curiosity and analytical depth beyond what I'd expect at this stage.</p>
+        <div class="testi-author">
+          <div class="testi-av">AR</div>
+          <div><p class="testi-name">Ahmad Raza</p><p class="testi-role">AIOU — Course Instructor</p></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <p class="testi-text">What sets Misbah apart isn't just technical skill — it's the way he thinks from first principles. We've had conversations that blur the line between computer science and philosophy, and he holds his own on both sides.</p>
+        <div class="testi-author">
+          <div class="testi-av">SB</div>
+          <div><p class="testi-name">Sara Bilal</p><p class="testi-role">Classmate &amp; Study Partner</p></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <p class="testi-text">His writing is unlike any student I've encountered. There's a maturity to his philosophical essays — a willingness to sit with ambiguity and not rush to easy conclusions. That kind of thinking is rare at any age.</p>
+        <div class="testi-author">
+          <div class="testi-av">FK</div>
+          <div><p class="testi-name">Faisal Khan</p><p class="testi-role">Mentor — Writing Circle, Islamabad</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="section-label">Contact</p>
+        <h2 class="contact-heading">Let's Build<br>Something Together</h2>
+        <p class="contact-text">Whether you need a web developer, a thoughtful collaborator, or someone to explore an idea with — I'm open to conversations that go somewhere interesting.</p>
+        <div class="c-detail">
+          <div class="c-icon">@</div>
+          <div>
+            <p class="c-lbl">Email</p>
+            <p class="c-val">
+              <a href="mailto:misbahyounas155@gmail.com">misbahyounas155@gmail.com</a>
+              <button class="copy-btn" onclick="copyEmail()" title="Copy email">⧉ Copy</button>
+            </p>
+          </div>
+        </div>
+        <div class="c-detail">
+          <div class="c-icon">📍</div>
+          <div><p class="c-lbl">Location</p><p class="c-val">Islamabad, Pakistan</p></div>
+        </div>
+        <div class="c-detail">
+          <div class="c-icon">🎓</div>
+          <div><p class="c-lbl">University</p><p class="c-val">Allama Iqbal Open University</p></div>
+        </div>
+        <div class="c-detail">
+          <div class="c-icon">⏱</div>
+          <div><p class="c-lbl">Response Time</p><p class="c-val">Usually within 24 hours</p></div>
+        </div>
+      </div>
+      <form class="contact-form reveal" style="transition-delay:0.15s" id="contact-form" onsubmit="sendEmail(event)">
+        <div class="form-group">
+          <label class="form-lbl">Your Name</label>
+          <input type="text" class="form-input" id="f-name" placeholder="e.g. Ali Hassan" required>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Email Address</label>
+          <input type="email" class="form-input" id="f-email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Subject</label>
+          <input type="text" class="form-input" id="f-subject" placeholder="Project, collaboration, question...">
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Your Message</label>
+          <textarea class="form-textarea" id="f-message" placeholder="Tell me about your project, question, or idea..." required></textarea>
+        </div>
+        <button type="submit" class="btn-gold" id="submit-btn" style="align-self:flex-start;cursor:none">Send Message →</button>
+        <p id="form-msg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Misbah Younas</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#portfolio">Work</a>
+    <a href="#writing">Writing</a>
+    <a href="mailto:misbahyounas155@gmail.com">Email</a>
+  </div>
+  <span class="footer-copy">© 2025 — Developer · Philosopher · Student</span>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hidden');
+  },1800);
+});
+
+/* ── CUSTOM CURSOR ── */
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}animRing();
+document.querySelectorAll('a,button,.proj-card,.srv-card,.writing-card,.testi-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.width='18px';cur.style.height='18px';
+    ring.style.width='52px';ring.style.height='52px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.width='10px';cur.style.height='10px';
+    ring.style.width='36px';ring.style.height='36px';
+  });
+});
+
+/* ── SCROLL PROGRESS ── */
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight);
+  document.getElementById('scroll-progress').style.transform=`scaleX(${pct})`;
+  document.getElementById('back-top').classList.toggle('visible',window.scrollY>600);
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+/* ── PARTICLES ── */
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++){
+    pts.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*1.2+0.2,vx:(Math.random()-0.5)*0.18,vy:(Math.random()-0.5)*0.18,a:Math.random()})
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,168,76,${0.25+p.a*0.25})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }draw();
+})();
+
+/* ── TYPING EFFECT ── */
+const words=['Web Developer','Deep Thinker','Philosophical Writer','Problem Solver','CS Student','ML Enthusiast'];
+let wi=0,ci=0,del=false;
+const el=document.getElementById('typing-text');
+function type(){
+  const w=words[wi];
+  if(!del){
+    el.textContent=w.slice(0,ci+1);ci++;
+    if(ci===w.length){del=true;setTimeout(type,1800);return}
+  }else{
+    el.textContent=w.slice(0,ci-1);ci--;
+    if(ci===0){del=false;wi=(wi+1)%words.length;setTimeout(type,400);return}
+  }
+  setTimeout(type,del?55:90);
+}
+setTimeout(type,2800);
+
+/* ── SCROLL REVEAL ── */
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+  });
+},{threshold:0.1});
+reveals.forEach(el=>obs.observe(el));
+
+/* ── SKILL BARS ── */
+const fills=document.querySelectorAll('.skill-fill');
+const sObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('animated');sObs.unobserve(e.target)}
+  });
+},{threshold:0.5});
+fills.forEach(f=>sObs.observe(f));
+
+/* ── ACTIVE NAV ── */
+const sections=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-links a:not(.nav-hire)');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
+  links.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+
+/* ── COPY EMAIL ── */
+function copyEmail(){
+  navigator.clipboard.writeText('misbahyounas155@gmail.com').then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>btn.textContent='⧉ Copy',2000);
+  });
+}
+
+/* ── CONTACT FORM ── */
+function sendEmail(e){
+  e.preventDefault();
+  const btn=document.getElementById('submit-btn');
+  const msg=document.getElementById('form-msg');
+  btn.textContent='Sending...';btn.disabled=true;
+  const name=document.getElementById('f-name').value;
+  const email=document.getElementById('f-email').value;
+  const subject=document.getElementById('f-subject').value;
+  const message=document.getElementById('f-message').value;
+  /* EmailJS — replace YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, YOUR_PUBLIC_KEY */
+  emailjs.init('YOUR_PUBLIC_KEY');
+  emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',{
+    from_name:name,from_email:email,subject:subject,message:message,to_email:'misbahyounas155@gmail.com'
+  }).then(()=>{
+    msg.textContent='✦ Message sent! I\'ll get back to you within 24 hours.';
+    msg.className='msg-success';msg.style.display='block';
+    document.getElementById('contact-form').reset();
+    btn.textContent='Send Message →';btn.disabled=false;
+    setTimeout(()=>{msg.style.display='none'},5000);
+  }).catch(()=>{
+    /* Fallback: open mailto */
+    window.location.href=`mailto:misbahyounas155@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('From: '+name+'\n\n'+message)}`;
+    msg.textContent='Opening your email client...';
+    msg.className='msg-success';msg.style.display='block';
+    btn.textContent='Send Message →';btn.disabled=false;
+  });
+}
+</script>
+</body>
+</html>
